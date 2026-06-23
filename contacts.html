@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusHall — Контакты</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <a href="index.html" class="logo-link">
+            <img src="img/logo.png" alt="FocusHall" class="main-logo">
+        </a>
+        <nav class="main-nav">
+            <input type="checkbox" id="burger-toggle" class="burger-toggle">
+            
+            <label for="burger-toggle" class="burger-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </label>
+
+            <ul class="nav-menu">
+                <li><a href="interiors.html">Интерьеры и зоны</a></li>
+                <li><a href="prices.html">Цены</a></li>
+                <li><a href="booking.php">Бронирование</a></li>
+                <li><a href="reviews.php">Отзывы</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="user-profile">
+            <a href="account.php" class="profile-link">
+                <img src="img/account.png" alt="Профиль" class="profile-icon-img">
+            </a>
+        </div>
+    </header>
+
+    <main class="contacts-wrapper">
+        <div class="contacts-two-columns">
+            
+            <div class="contacts-map-side">
+                <div id="map" class="api-map-container" style="width: 100%; height: 450px; background-color: #121110;"></div>
+            </div> <div class="contacts-text-side">
+                <h2 class="contacts-page-title">Контакты</h2>
+
+                <div class="contacts-details-list">
+                    <a href="tel:89993454731" class="contact-item-link">8 (999) 345-47-31</a>
+                    <a href="mailto:focushall@gmail.com" class="contact-item-link">focushall@gmail.com</a>
+                    <p class="contact-item-address">Мануфактурная ул., д. 15</p>
+                </div>
+
+                <div class="contacts-social-media">
+                    <a href="#" class="social-icon-btn" aria-label="Instagram">
+                        <img src="img/inst.png" alt="">
+                    </a>
+                    <a href="#" class="social-icon-btn" aria-label="Telegram">
+                        <img src="img/tg.png" alt="">
+                    </a>
+                    <a href="#" class="social-icon-btn" aria-label="VK">
+                        <img src="img/vk.png" alt="">
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-copy">&copy; 2023 Все права защищены</div>
+            <div class="footer-logo"><img src="img/logo.png" alt="FocusHall" class="footer-logo-img"></div>
+            <div class="footer-links">
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Согласие на обработку данных</a>
+            </div>
+        </div>
+    </footer>
+
+   <script src="img/https://api-maps.yandex.ru/2.1/?apikey=606a03d7-13bd-4a55-8966-7e602b80f11d&lang=ru_RU" type="text/javascript"></script>
+
+    <script type="text/javascript">
+        ymaps.ready(init);
+
+        function init() {
+            var myMap = new ymaps.Map("map", {
+                center: [56.329828, 43.959325],
+                zoom: 16,
+                controls: ['zoomControl', 'fullscreenControl']
+            });
+
+            var myPlacemark = new ymaps.Placemark([56.329828, 43.959325], {
+                balloonContentHeader: '<strong>FocusHall</strong>',
+                balloonContentBody: 'Интерьерная фотостудия<br>Режим работы: 09:00 — 22:00',
+                balloonContentFooter: 'Мануфактурная ул., д. 15',
+                hintContent: 'Фотостудия FocusHall'
+            }, {
+                preset: 'islands#blackDotIcon'
+            });
+
+            myMap.behaviors.disable('scrollZoom');
+            myMap.geoObjects.add(myPlacemark);
+        }
+    </script>
+
+</body>
+</html>
